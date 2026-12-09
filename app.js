@@ -51,8 +51,8 @@ function entryHtml(g) {
     : esc(maps[0]);
   return `<div class="entry">
     <span class="diff">${esc(diff)}</span>
-    <span class="map">${mapCell}</span>
     <span class="pct">${fmtPct(trig)}<small>unlock ${fmtPct(unlock)}</small></span>
+    <span class="map">${mapCell}</span>
     <span class="ev">${esc(event)}</span>
     <span class="tier">${esc(sub.join(" · "))}</span>
   </div>`;
