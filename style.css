@@ -69,9 +69,9 @@ h1 span { color: var(--gold); font-weight: 600; }
 main { max-width: 1280px; margin: 18px auto 0; padding: 0 16px; }
 
 /* Multi-column masonry: a CSS grid aligns every card in a row to the tallest one,
-   which leaves big voids under short cards. */
+   which leaves big voids under short cards. The column count is set by JS so few
+   results don't leave empty columns. */
 .grid {
-  columns: 380px;
   column-gap: 14px;
 }
 

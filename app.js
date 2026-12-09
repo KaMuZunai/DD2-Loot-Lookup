@@ -11,8 +11,17 @@ const $more = document.getElementById("more");
 let shown = 0;
 let current = [];
 
-const esc = (s) => String(s).replace(/[&<>"]/g, (c) =>
-  ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
+const esc = (s) => String(s).replace(/[&<>"']/g, (c) =>
+  ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+
+// Columns: as many as fit the width, but never more than the cards can fill —
+// otherwise a short result list leaves empty column(s).
+function layoutCols(n) {
+  const w = $results.clientWidth || document.documentElement.clientWidth;
+  const byWidth = Math.max(1, Math.floor(w / 400));
+  const byCount = Math.max(1, Math.ceil(n / 2));
+  return Math.min(byWidth, byCount);
+}
 
 function fmtPct(v) {
   if (!v) return "—";
@@ -110,11 +119,15 @@ function render(reset) {
     ? `${current.length} ${current.length === 1 ? "item" : "items"}` +
       (q ? ` for “${$search.value.trim()}”` : "")
     : (q ? `no items match “${$search.value.trim()}”` : "");
+  $results.style.columnCount = layoutCols(Math.max(1, current.length));
   $more.classList.toggle("hidden", shown >= current.length);
 }
 
 let deb;
 $search.addEventListener("input", () => { clearTimeout(deb); deb = setTimeout(() => render(true), 120); });
+window.addEventListener("resize", () => {
+  $results.style.columnCount = layoutCols(Math.max(1, current.length));
+});
 
 $more.addEventListener("click", () => render(false));
 
